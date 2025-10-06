@@ -1,0 +1,22 @@
+<h2>Promedios de Estudiantes</h2>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th *ngFor="let i of [1,2,3,4,5,6,7,8]">Nota {{ i }}</th>
+      <th>Promedio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let est of estudiantes">
+      <td>{{ est.id }}</td>
+      <td>{{ est.nombre }}</td>
+      <td *ngFor="let nota of est.notas; let i = index">
+        <input type="number" [(ngModel)]="est.notas[i]" min="0" max="100" />
+      </td>
+      <td>{{ calcularPromedio(est.notas) }}</td>
+    </tr>
+  </tbody>
+</table>
